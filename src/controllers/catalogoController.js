@@ -31,57 +31,71 @@ const getFilmesById = (req, res) => {
 
 // GET by Gênero
 const getFilmeByGenero = (req, res) => {
-    const genero = (req.params.genero);
-    const filme = filmes.find(f => f.genero === genero);
+    let genero = req.params.genero;
+    genero = genero.toLowerCase(); 
 
-
-    if (genero) {
-        return res.status(200).json({
-            success: true,
-            genero: genero
+    const generosFiltrados = filmes.filter((f) => 
+    f.genero.toLowerCase().includes(genero)
+    ); 
+    if (generosFiltrados.length > 0) {
+        res.status(200).json(generosFiltrados);
+    } else {
+        res.status(404).json ({
+            mensagem: "Gênero não encontrada",
         })
     }
-    res.status(400).json({
-        success: false,
-        message: "Gênero não encontrado!"
-    })
-}
-
+};
 
 // Get By Diretor
 const getFilmeByDiretor = (req, res) => {
-    const diretor = (req.params.diretor);
-    const filme = filmes.find(f => f.diretor === diretor);
 
+    let diretor = req.params.diretor;
+    diretor = diretor.toLowerCase(); 
 
-    if (diretor) {
-        return res.status(200).json({
-            success: true,
-            diretor: diretor
+    const diretoresFiltrados = filmes.filter((f) => 
+    f.diretor.toLowerCase().includes(diretor)
+    ); 
+    if (diretoresFiltrados.length > 0) {
+        res.status(200).json(diretoresFiltrados);
+    } else {
+        res.status(404).json ({
+            mensagem: "Diretor não encontrado",
         })
     }
-    res.status(400).json({
-        success: false,
-        message: "Diretor não encontrado!"
-    })
 }
 
 // Get By Ano de Lançamento
 const getFilmeByAnoLancamento = (req, res) => {
-    const anoLancamento = (req.params.anoLancamento);
-    const filme = filmes.find(f => f.anoLancamento === anoLancamento);
+    let anoLancamento = req.params.anoLancamento;
+    anoLancamento = anoLancamento.toLowerCase(); 
 
+    const anosFiltrados = filmes.filter((f) => 
+    f.anoLancamento); 
 
-    if (anoLancamento) {
-        return res.status(200).json({
-            success: true,
-            anoLancamento: anoLancamento
+    if (anosFiltrados.length > 0) {
+        res.status(200).json(anosFiltrados);
+    } else {
+        res.status(404).json ({
+            mensagem: "Não há filmes deste ano cadastradados"
         })
     }
-    res.status(400).json({
-        success: false,
-        message: "Filme com este ano de lançamento não encontrado!"
-    })
+}
+
+// Get By Classificação Indicativa 
+const getFilmeByClassificacao = (req, res) => {
+    let classificacao = req.params.classificacao;
+    classificacao = classificacao.toLowerCase(); 
+
+    const classificacaoFiltrada = filmes.filter((f) => 
+    f.classificacao); 
+
+    if (classificacaoFiltrada.length > 0) {
+        res.status(200).json(classificacaoFiltrada);
+    } else {
+        res.status(404).json ({
+            mensagem: "Não existem filmes com essa classificação cadastrados."
+        })
+    }
 }
 
 // POST 
@@ -206,4 +220,4 @@ const updateFilme = (req, res) => {
             })
 }; 
 
-export {getAllFilmes, getFilmesById, getFilmeByGenero, getFilmeByDiretor, getFilmeByAnoLancamento, createFilme, deleteFilme, updateFilme}; 
+export {getAllFilmes, getFilmesById, getFilmeByGenero, getFilmeByDiretor, getFilmeByAnoLancamento, getFilmeByClassificacao, createFilme, deleteFilme, updateFilme}; 
