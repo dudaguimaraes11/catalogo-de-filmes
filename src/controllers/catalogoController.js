@@ -84,3 +84,51 @@ const getFilmeByAnoLancamento = (req, res) => {
     })
 }
 
+// POST 
+
+const createFilme = (req, res) => {
+    const {titulo, diretor, genero, anoLancamento, duracao, classificacao, sinopse} = req.body; 
+
+
+    if (!titulo || !diretor || !genero || !classificacao || !sinopse) {
+        return res.status(400).json({
+            success: false,
+            message: "Os campos título, diretor, gênero, duração, classificação e sinopse são obrigatórios!"
+        });
+    }; 
+
+
+    if (!duracao || duracao < 0) {
+        return res.status(400).json({
+            success: false,
+            message: "O campo 'duração' é obrigatório e deve ser um número maior que 0!"
+        });
+    }; 
+
+    if (!anoLancamento || anoLancamento > new Date().getFullYear()) {
+        return res.status(400).json({
+            success: false,
+            message: "O campo ano de Lançamento é obrigatório para catalogar um filme. A data não pode ser superior a data atual."
+        });
+    }; 
+
+    const novoFilme = {
+        id: filmes.length + 1,
+        titulo,
+        diretor,
+        genero, 
+        duracao,
+        classificacao,
+        sinopse, 
+        anoLancamento: new Date().getFullYear(),
+    }
+
+    filmes.push(novoFilme);
+    res.status(201).json({
+        success: true,
+        message: "Filme cadastrado com sucesso!",
+        filme: novoFilme
+    })
+}
+
+export {getAllFilmes, getFilmesById, getFilmeByGenero, getFilmeByDiretor, getFilmeByAnoLancamento, createFilme}; 
