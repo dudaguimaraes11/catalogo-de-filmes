@@ -131,4 +131,30 @@ const createFilme = (req, res) => {
     })
 }
 
-export {getAllFilmes, getFilmesById, getFilmeByGenero, getFilmeByDiretor, getFilmeByAnoLancamento, createFilme}; 
+// DELETE 
+
+const deleteFilme = (req, res) => {
+    let id = parseInt(req.params.id);
+
+    const filmeParaRemover = filmes.find(f => f.id === id);
+
+    if (!filmeParaRemover) {
+        return res.status(404).json({
+            success: false,
+            message: `Esse filme não está no catálogo, ${id}`
+        })
+    }
+
+    const filmesFiltrados = filmes.filter(filme => filme.id != id);
+
+filmes.splice(0, filmes.length, ...filmesFiltrados);
+
+res.status(200).json ({
+    success: true,
+    message: "O filme foi removido com sucesso",
+    filmeParaRemover: filmeParaRemover
+})
+};
+
+
+export {getAllFilmes, getFilmesById, getFilmeByGenero, getFilmeByDiretor, getFilmeByAnoLancamento, createFilme, deleteFilme}; 
