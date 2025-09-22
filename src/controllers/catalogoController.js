@@ -156,5 +156,54 @@ res.status(200).json ({
 })
 };
 
+//UPDATE 
 
-export {getAllFilmes, getFilmesById, getFilmeByGenero, getFilmeByDiretor, getFilmeByAnoLancamento, createFilme, deleteFilme}; 
+const updateFilme = (req, res) => {
+    const id = parseInt(req.params.id); 
+    const {titulo, diretor, genero, anoLancamento, duracao, classificacao, sinopse} = req.body; 
+
+    const idParaEditar = id; 
+
+    if (isNaN(idParaEditar)) {
+        return res.status(400).json ({
+            success: false, 
+            message: "O id deve ser um número válido!"
+        })
+    }
+
+    const filmeExiste = filmes.find(filme => filme.id === idParaEditar); 
+
+    if (!filmeExiste) {
+        return res.status(404).json ({
+            success: false, 
+            message: `Filme com Id: ${id} não está no catálogo.`
+        })
+    }
+
+    const filmesAtualizados = filmes.map(filme => 
+        filme.id === idParaEditar 
+            ? { 
+                ...titulo, 
+                ...diretor,
+                ...(genero),
+                ...(anoLancamento && {anoLancamento: parseInt(anoLancamento)}),
+                ...(duracao && {duracao: parseInt(duracao)}),
+                ...classificacao,
+                ...sinopse
+            
+              }
+            : filme);
+
+            // Atualizado o array com o splice 
+            filmes.splice(0, filmes.length, ...filmesAtualizados); 
+            
+            const novoFilme = filmes.find(filme => filme.id === idParaEditar); 
+
+            res.status(200).json({
+                success: true, 
+                message: `Dados do filme ID ${idParaEditar} atualizados com sucesso!`, 
+                filme: novoFilme
+            })
+}; 
+
+export {getAllFilmes, getFilmesById, getFilmeByGenero, getFilmeByDiretor, getFilmeByAnoLancamento, createFilme, deleteFilme, updateFilme}; 
